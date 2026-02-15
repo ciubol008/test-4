@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Test Egzamin 1-94</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+max-width: 1200px;
+margin:auto;
+padding:20px;
+background:#f4f6f8;
+}
+
+.question{
+background:white;
+padding:15px;
+margin-bottom:25px;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+label{
+display:block;
+margin-bottom:8px;
+white-space:normal;
+word-break:break-word;
+overflow-wrap:anywhere;
+}
+
+button{
+padding:15px;
+font-size:18px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+#result{
+font-size:24px;
+margin-top:20px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Test egzaminacyjny</h1>
+
+<div id="quiz"></div>
+
+<button onclick="checkTest()">Sprawdź wynik</button>
+
+<div id="result"></div>
+
+<script>
+
+const questions = [
+
+{
+q:`1. Jaką stosujemy stawkę podatku VAT za przewóz przesyłki w eksporcie:`,
+a:[
+`7%`,
+`0%`,
+`23%`
+],
+c:1
+},
+
+{
+q:`2. Dokumentami potwierdzającymi wykonanie usługi transportu międzynarodowego i pozwalającymi na zastosowanie stawki VAT 0% jest poza listem przewozowym SMGS:`,
+a:[
+`faktura kupna sprzedaży`,
+`Jednolity Dokument Administracyjny SAD lub Poświadczone Zgłoszenie Celne PZC`,
+`Jednolity Dokument Administracyjny SAD lub Poświadczone Zgłoszenie Celne PZC z których jednoznacznie wynika fakt wliczenia wartości usługi transportu do podstawy opodatkowania z tytułu importu`
+],
+c:2
+},
+
+{
+q:`3. Gdzie określone są terminy płatności za usługi wykonane przez LHS:`,
+a:[
+`w instrukcji służbowej H-41`,
+`w Zasadach Sprzedaży Usług, w umowie`,
+`w Regulaminie Przewozu Przesyłek Towarowych`
+],
+c:1
+},
+
+{
+q:`4. Przewoźne za przewóz przesyłek w wagonach prywatnych lub wydzierżawionych:`,
+a:[
+`obniża się o 5 %`,
+`obniża się o 10 %`,
+`nie obniża się`
+],
+c:0
+},
+
+{
+q:`5. Czy PKP LHS może wprowadzić ograniczenie przewozowe:`,
+a:[
+`nie stosuje się ograniczeń`,
+`tak, jeżeli występują zaległości płatnicze`,
+`tak, jeżeli odbiorca nie odbiera przesyłki`
+],
+c:1
+},
+
+{
+q:`6. Na czym polega świadczenie usług przewozowych na zasadach ogólnych:`,
+a:[
+`na przewozie według Regulaminu Przewozu Przesyłek Towarowych`,
+`na przewozie według Taryfy LHS`,
+`na ostemplowaniu listu przewozowego`
+],
+c:1
+},
+
+{
+q:`7. Warunkiem zastosowania zasad umownych jest wpisanie numeru umowy:`,
+a:[
+`w rubryce 21 listu przewozowego`,
+`w rubryce 3 i 23 listu przewozowego`,
+`w rubryce 3 lub 23 listu przewozowego`
+],
+c:2
+},
+
+{
+q:`8. Identyfikacja przesyłek nadawanych na podstawie listu przewozowego SMGS polega na:`,
+a:[
+`braku numeracji`,
+`opieczętowaniu i nadaniu numeru nadania`,
+`ręcznym wpisaniu numeru`
+],
+c:1
+},
+
+{
+q:`9. Należności przewozowe oblicza się według taryfy obowiązującej w dniu:`,
+a:[
+`wydania przesyłki`,
+`zawarcia umowy przewozu`,
+`wystawienia faktury`
+],
+c:1
+},
+
+{
+q:`10. Po sprawdzeniu masy przesyłki za podstawę do obliczenia należności przewozowych przyjmuje się:`,
+a:[
+`masę ustaloną przez przewoźnika`,
+`masę wyższą`,
+`masę nadawcy`
+],
+c:0
+},
+
+{
+q:`11. Załadunek neutralny razem z towarem niebezpiecznym:`,
+a:[
+`liczony jak załadunek towaru niebezpiecznego`,
+`nie powoduje podwyższenia`,
+`liczony oddzielnie`
+],
+c:0
+},
+
+{
+q:`12. Regulowanie płatności należności przewozowych może nastąpić poprzez:`,
+a:[
+`przelew lub gotówkę`,
+`tylko przelew`,
+`weksel lub czek`
+],
+c:1
+},
+
+{
+q:`13. W przypadku nie podjęcia przesyłki przez odbiorcę nowe nadanie bez przeładunku następuje:`,
+a:[
+`po 5 dniach`,
+`na wniosek odbiorcy`,
+`nie przewiduje się`
+],
+c:1
+},
+
+{
+q:`14. Odroczony termin płatności należności przewozowych na zasadach ogólnych:`,
+a:[
+`nie stosuje się`,
+`stosuje się po podpisaniu umowy`,
+`za zgodą naczelnika`
+],
+c:1
+},
+
+{
+q:`15. Terminy płatności na zasadach umownych określone są:`,
+a:[
+`zawsze 21 dni`,
+`zgodnie z zapisami umowy`,
+`zawsze 14 dni`
+],
+c:1
+},
+
+{
+q:`16. Wagon handlowy jest to wagon:`,
+a:[
+`przewoźnika używany przez LHS`,
+`wynajęty wagon`,
+`wagon prywatny`
+],
+c:0
+},
+
+{
+q:`17. Minimalna masa obliczeniowa wynosi:`,
+a:[
+`brak`,
+`25 ton`,
+`40 ton`
+],
+c:2
+},
+
+{
+q:`18. Pomoc wagonowa jest to:`,
+a:[
+`przeładunek`,
+`pomoc przy wyładunku`,
+`odpłatne zamówienie wagonu przez LHS`
+],
+c:2
+},
+
+{
+q:`19. Podwyższenie za przesyłkę długą wynosi:`,
+a:[
+`30 %`,
+`40 %`,
+`25 %`
+],
+c:2
+},
+
+{
+q:`20. Opłata za sprawdzenie przesyłki pobierana jest gdy:`,
+a:[
+`zawsze`,
+`gdy niezgodność z listem przewozowym`,
+`gdy wycena rzeczoznawcy`
+],
+c:1
+},
+
+{
+q:`21. Za wydanie duplikatu listu przewozowego pobiera się opłatę:`,
+a:[
+`nie pobiera się`,
+`tylko międzynarodowy`,
+`krajowy i międzynarodowy`
+],
+c:2
+},
+
+{
+q:`22. Reklamacje odszkodowań należy kierować do:`,
+a:[
+`kasy towarowej`,
+`naczelnika sekcji`,
+`PKP LHS Sp. z o.o.`
+],
+c:2
+},
+
+{
+q:`23. Towary objęte SENT wymagają wpisania w liście przewozowym:`,
+a:[
+`kod UN`,
+`zgłoszenie telefoniczne`,
+`numer SENT i klucz autoryzacyjny`
+],
+c:2
+},
+
+{
+q:`24. Przewoźne zaokrągla się:`,
+a:[
+`poniżej 5 gr w dół, od 5 gr w górę`,
+`poniżej 50 gr pomija się`,
+`nie zaokrągla się`
+],
+c:0
+},
+
+{
+q:`25. Podwyższenie TWR wynosi:`,
+a:[
+`25 %`,
+`30 %`,
+`60 %`
+],
+c:2
+},
+
+{
+q:`26. Podstawą wydania przesyłki jest:`,
+a:[
+`umowa specjalna`,
+`oryginał listu przewozowego`,
+`zawiadomienie klienta`
+],
+c:1
+},
+
+{
+q:`27. Opłata za wybranie wagonu pobierana jest:`,
+a:[
+`dla wszystkich`,
+`przy ponownym użyciu`,
+`przy wybraniu na zlecenie`
+],
+c:0
+},
+
+{
+q:`28. Termin przewozu dla przesyłek innych niż kontenerowe wynosi:`,
+a:[
+`36 h + 18 h`,
+`48 h + 24 h`,
+`1 doba na każde rozpoczęte 200 km`
+],
+c:2
+},
+
+{
+q:`29. Nie wolno wydać przesyłki gdy:`,
+a:[
+`brak czynności celnych`,
+`brak telefonu`,
+`po tygodniu`
+],
+c:0
+},
+
+{
+q:`30. Bieg terminu przewozu rozpoczyna się:`,
+a:[
+`stempel kasjera`,
+`włączenie do pociągu`,
+`00:01 dnia następnego`
+],
+c:2
+},
+
+,
+{
+q:`31. Czy osoby trzecie mogą korzystać z bocznicy kolejowej:`,
+a:[
+`tak, bez żadnych formalności`,
+`nie, tylko właściciel bocznicy`,
+`tak, jeżeli posiadają pełnomocnictwo właściciela bocznicy`
+],
+c:2
+},
+
+{
+q:`32. Kwitowanie wagonów zdawanych i odbieranych na punkcie zdawczo – odbiorczym odbywa się na podstawie:`,
+a:[
+`wykazu oddawczego`,
+`wykazu zdawczego`,
+`wykazu wagonowego`
+],
+c:1
+},
+
+{
+q:`33. Najmniejsza odległość taryfowa wynosi:`,
+a:[
+`15 km`,
+`25 km`,
+`30 km`
+],
+c:2
+},
+
+{
+q:`34. Nazwa towaru w liście przewozowym wpisywana jest według:`,
+a:[
+`NHM`,
+`WOT`,
+`dowolnie`
+],
+c:0
+},
+
+{
+q:`35. Ilość dokumentów dołączanych do listu SMGS wynosi:`,
+a:[
+`30`,
+`24`,
+`3`
+],
+c:1
+},
+
+{
+q:`36. Jakie wagony traktujemy jako próżne:`,
+a:[
+`wagony prywatne i dzierżawione`,
+`cysterny`,
+`wagony kolei obcych`
+],
+c:0
+},
+
+{
+q:`37. List przewozowy SMGS składa się z:`,
+a:[
+`4 części`,
+`5 części`,
+`6 części`
+],
+c:2
+},
+
+{
+q:`38. Zamrożenie przesyłki może trwać:`,
+a:[
+`6 godzin`,
+`12 godzin`,
+`24 godziny`
+],
+c:2
+},
+
+{
+q:`39. Przy nadawaniu odpadów wymagany jest dokument:`,
+a:[
+`opis odpadu + zdjęcia`,
+`karta przekazania odpadu`,
+`brak wymagań`
+],
+c:1
+},
+
+{
+q:`40. W przypadku odroczonego terminu płatności odbiorca list przewozowy odbiera:`,
+a:[
+`przed wydaniem przesyłki`,
+`następnego dnia`,
+`do 24 godzin`
+],
+c:0
+},
+
+{
+q:`41. Ile cedut posiada list przewozowy SMGS:`,
+a:[
+`1`,
+`2`,
+`dla każdego przewoźnika`
+],
+c:2
+},
+
+{
+q:`42. Załadunek towarów na torach ogólnego użytku odbywa się zgodnie z:`,
+a:[
+`załącznikiem 7`,
+`załącznikiem 12`,
+`załącznikiem 3`
+],
+c:2
+},
+
+{
+q:`43. Towary strategiczne to towary:`,
+a:[
+`spożywcze`,
+`określone przepisami prawa`,
+`paliwa`
+],
+c:1
+},
+
+{
+q:`44. Przesyłki nadzwyczajne to przesyłki:`,
+a:[
+`wymagające specjalnych warunków`,
+`przekraczające skrajnię`,
+`wszystkie powyższe`
+],
+c:2
+},
+
+{
+q:`45. Czy osoby trzecie mogą korzystać z bocznicy kolejowej (drugi przypadek):`,
+a:[
+`tak, bez formalności`,
+`nie`,
+`tak, po złożeniu deklaracji RPT`
+],
+c:2
+},
+
+{
+q:`46. Właściciel bocznicy list przewozowy odbiera:`,
+a:[
+`natychmiast`,
+`do 24 godzin lub wg umowy`,
+`w dowolnym terminie`
+],
+c:1
+},
+
+{
+q:`47. Skrót SENT oznacza:`,
+a:[
+`System Elektronicznego Nadzoru Transportu`,
+`System Ewidencji Należności Transportowych`,
+`System Ewidencji Nadania Towarów`
+],
+c:0
+},
+
+{
+q:`48. Podstawianie wagonów na bocznicę odbywa się według:`,
+a:[
+`książki przybycia`,
+`R-25`,
+`planu podstawiania wagonów`
+],
+c:2
+},
+
+{
+q:`49. Przyczyny wydłużenia terminu przewozu wpisuje się:`,
+a:[
+`zawsze`,
+`nie wpisuje się`,
+`tylko gdy wina przewoźnika`
+],
+c:2
+},
+
+{
+q:`50. Odbiorca otrzymuje części listu przewozowego:`,
+a:[
+`1 i 6`,
+`2 i 5`,
+`3 i 5`
+],
+c:0
+},
+
+{
+q:`51. Usuwanie nalepek z wagonów po wyładunku należy do:`,
+a:[
+`odbiorcy`,
+`pracownika LHS`,
+`płatnika`
+],
+c:0
+},
+
+{
+q:`52. Za wpis pracy manewrowej odpowiada:`,
+a:[
+`odprawiacz`,
+`rewident`,
+`ustawiacz`
+],
+c:2
+},
+
+{
+q:`53. Za dane wpisane do listu przewozowego odpowiada:`,
+a:[
+`odbiorca`,
+`nadawca`,
+`przewoźnik`
+],
+c:1
+},
+
+{
+q:`54. Plomby przy przewozie z bocznicy mogą być:`,
+a:[
+`tylko LHS`,
+`tylko nadawcy`,
+`plomby własne zgodne ze wzorem`
+],
+c:2
+},
+
+{
+q:`55. Powiadomienie o przesyłce nadzwyczajnej musi nastąpić:`,
+a:[
+`40 dni wcześniej`,
+`60 dni wcześniej`,
+`30 dni wcześniej`
+],
+c:1
+},
+
+{
+q:`56. Zlecenie wagonów należy złożyć do godziny:`,
+a:[
+`9:00 w dniu nadania`,
+`5 dni wcześniej`,
+`8 dni wcześniej`
+],
+c:0
+},
+
+{
+q:`57. Włączenie wagonu prywatnego następuje na podstawie:`,
+a:[
+`karty przebiegu`,
+`listu przewozowego`,
+`protokołu`
+],
+c:1
+},
+
+{
+q:`58. Likwidacja przesyłki następuje po:`,
+a:[
+`upływie terminu odbioru`,
+`14 dniach`,
+`30 dniach + min. 10 dni powiadomienia`
+],
+c:2
+},
+
+{
+q:`59. Zamówienie wagonów zachowuje ważność:`,
+a:[
+`do realizacji lub rezygnacji`,
+`2 dni`,
+`5 dni`
+],
+c:0
+},
+
+{
+q:`60. Załadunek UTI 20–35 traktuje się jako:`,
+a:[
+`jedną przesyłkę`,
+`40 ton`,
+`UTI 40`
+],
+c:2
+},
+
+,
+{
+q:`61. Zwrot wagonu krytego powinien nastąpić z:`,
+a:[
+`drzwiami uchylonymi i zabezpieczonymi hakiem`,
+`drzwiami otwartymi`,
+`drzwiami zamkniętymi drutem`
+],
+c:0
+},
+
+{
+q:`62. Skrót UTI oznacza:`,
+a:[
+`urządzenia transportu intermodalnego`,
+`jednostkę transportu intermodalnego`,
+`uniwersalny transport intermodalny`
+],
+c:1
+},
+
+{
+q:`63. Żądanie ustalenia stanu przesyłki należy zgłosić w terminie:`,
+a:[
+`brak obowiązku`,
+`5 dni`,
+`do 3 dni`
+],
+c:2
+},
+
+{
+q:`64. Podstawienie wagonów bez zgody może nastąpić po:`,
+a:[
+`2 godzinach`,
+`nie może nastąpić`,
+`3 godzinach`
+],
+c:0
+},
+
+{
+q:`65. W przypadku stwierdzenia wagonu niegotowego do załadunku:`,
+a:[
+`skreśla się 1 wagon`,
+`czeka się na poprawę`,
+`skreśla się wagon i wszystkie za nim`
+],
+c:2
+},
+
+{
+q:`66. Odbiorcą na bocznicy może być:`,
+a:[
+`tylko posiadacz bocznicy`,
+`posiadacz lub upoważniony`,
+`tylko osoba z pełnomocnictwem RPT`
+],
+c:2
+},
+
+{
+q:`67. Pozostałości ładunku dokumentuje się drukiem:`,
+a:[
+`H1164`,
+`H1428`,
+`H1366`
+],
+c:0
+},
+
+{
+q:`68. Uszkodzone plomby wagonu można przyjąć po:`,
+a:[
+`zgłoszeniu dyżurnemu`,
+`ustaleniu stanu przesyłki protokołem`,
+`zgodzie kierownika`
+],
+c:1
+},
+
+{
+q:`69. Grupowanie wagonów jest usługą:`,
+a:[
+`bezpłatną`,
+`odpłatną`,
+`nie występuje`
+],
+c:1
+},
+
+{
+q:`70. Punkt ładunkowy to:`,
+a:[
+`tory publiczne`,
+`bocznice i inne miejsca`,
+`wszystkie miejsca załadunku`
+],
+c:2
+},
+
+{
+q:`71. Skrót BDO oznacza:`,
+a:[
+`Bazę danych o odpadach`,
+`Bazę danych odbiorców`,
+`Bazę danych operacyjnych`
+],
+c:0
+},
+
+{
+q:`72. Zabieranie wagonów dokumentuje się na:`,
+a:[
+`R27 / R28`,
+`wykazie zdawczym`,
+`R10`
+],
+c:0
+},
+
+{
+q:`73. Opłaty manewrowe pobiera się za:`,
+a:[
+`tylko zgłoszone`,
+`zlecone i zależne od klienta`,
+`podstawienie wagonów`
+],
+c:1
+},
+
+{
+q:`74. Kontrolę R10 wykonuje:`,
+a:[
+`rewident`,
+`dyżurny ruchu`,
+`ekspeditor`
+],
+c:2
+},
+
+{
+q:`75. Dokumentem wymiany wagonów jest:`,
+a:[
+`wykaz zdawczy`,
+`wykaz pojazdów`,
+`wykaz wagonów`
+],
+c:2
+},
+
+{
+q:`76. Oględziny wagonów UZ wykonuje się:`,
+a:[
+`techniczne potem handlowe`,
+`handlowe potem techniczne`,
+`jednocześnie`
+],
+c:2
+},
+
+{
+q:`77. Nieprzyjęcie wagonu UZ dokumentuje się:`,
+a:[
+`H1225`,
+`uwagą`,
+`protokołem PGW`
+],
+c:2
+},
+
+{
+q:`78. Podłogę wagonów zimą zabezpiecza się:`,
+a:[
+`solą`,
+`piaskiem`,
+`brak wymagań`
+],
+c:2
+},
+
+{
+q:`79. Brak przedstawiciela przy przyjęciu wagonu powoduje:`,
+a:[
+`zgłoszenie dyżurnemu`,
+`adnotację nieobecny`,
+`przeszkodę wydania`
+],
+c:1
+},
+
+{
+q:`80. Przyjmujący wagony może wpisać:`,
+a:[
+`braki`,
+`nie może wpisywać`,
+`tylko stare usterki`
+],
+c:0
+},
+
+{
+q:`81. Jazdę lokomotywy luzem zgłasza się:`,
+a:[
+`w dzienniku`,
+`zawiadomieniem`,
+`zawiadomieniem z przyczyną i czasem`
+],
+c:2
+},
+
+{
+q:`82. Protokół przy przyjeździe wagonu sporządza się aby:`,
+a:[
+`nie jest wymagany`,
+`ustalić stan`,
+`sprawdzić dokumenty`
+],
+c:1
+},
+
+{
+q:`83. Kontrolne sprawdzenie przesyłki można wykonać:`,
+a:[
+`tylko z nadawcą`,
+`tylko z świadkami`,
+`z świadkami gdy brak nadawcy`
+],
+c:2
+},
+
+{
+q:`84. W przypadku przeszkody przewozowej stosuje się druk:`,
+a:[
+`13A`,
+`brak druku`,
+`13`
+],
+c:2
+},
+
+{
+q:`85. Po czynnościach ładunkowych należy:`,
+a:[
+`usunąć pozostałości`,
+`usunąć do 24h`,
+`usunąć poza maszynami`
+],
+c:0
+},
+
+{
+q:`86. Skrót OIU oznacza:`,
+a:[
+`obiekt infrastruktury usługowej`,
+`operator infrastruktury`,
+`opłata infrastrukturalna`
+],
+c:0
+},
+
+{
+q:`87. Uwagi obsługi bocznicy wpisuje się w:`,
+a:[
+`list przewozowy`,
+`R25`,
+`R14`
+],
+c:1
+},
+
+{
+q:`88. Dostęp do punktu OIU wymaga:`,
+a:[
+`umowy lub zgody`,
+`pisemnej zgody LHS`,
+`pełnomocnictwa operatora`
+],
+c:0
+},
+
+{
+q:`89. Wagon próżny bez dokumentów:`,
+a:[
+`pod załadunek`,
+`kontakt z właścicielem`,
+`sporządzić list`
+],
+c:1
+},
+
+{
+q:`90. Nadawca zapewnia dozór:`,
+a:[
+`taboru na własnych kołach`,
+`kontenerów wielowagonowych`,
+`gazów zapalnych`
+],
+c:0
+},
+
+{
+q:`91. Dozorca może przebywać:`,
+a:[
+`w kabinie`,
+`w wagonie z przesyłką`,
+`w wagonie osobowym`
+],
+c:1
+},
+
+{
+q:`92. Dowodem zawarcia umowy przewozu jest:`,
+a:[
+`dowolny dokument`,
+`wydruk wykazu`,
+`potwierdzony list przewozowy`
+],
+c:2
+},
+
+{
+q:`93. Przesyłki służbowe nadaje się za:`,
+a:[
+`krajowym listem`,
+`służbowym listem`,
+`SMGS`
+],
+c:1
+},
+
+{
+q:`94. Informacja o godzinach pracy stacji jest:`,
+a:[
+`na tablicy i w TT`,
+`na drzwiach kasy`,
+`w regulaminie`
+],
+c:0
+}
+
+];
+
+
+// ===== GENEROWANIE TESTU =====
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+
+let answersHTML="";
+
+const letters=["A","B","C"];
+
+q.a.forEach((ans,j)=>{
+answersHTML+=`
+<label>
+<input type="radio" name="q${i}" value="${j}">
+<b>${letters[j]})</b> ${ans}
+</label>
+`;
+});
+
+div.innerHTML=`<p><b>${q.q}</b></p>${answersHTML}`;
+quiz.appendChild(div);
+});
+
+
+// ===== LICZENIE WYNIKU =====
+
+function checkTest(){
+
+let correct=0;
+
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name="q${i}"]:checked`);
+if(selected && Number(selected.value)===q.c){
+correct++;
+}
+});
+
+let percent=Math.round((correct/questions.length)*100);
+
+document.getElementById("result").innerText=
+`Wynik: ${correct}/${questions.length} (${percent}%)`;
+
+}
+
+</script>
+
+</body>
+</html>
